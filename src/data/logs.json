@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp": "2025-12-18T21:44:03.020Z",
+    "type": "INFO",
+    "source": "System",
+    "message": "Refined log structure test"
+  },
+  {
+    "timestamp": "2025-12-18T21:52:29.148Z",
+    "type": "USER_ACTION",
+    "source": "AlertsTable",
+    "message": "Alert 1 ignored by user."
+  }
+]
