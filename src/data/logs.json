@@ -10,5 +10,107 @@
     "type": "USER_ACTION",
     "source": "AlertsTable",
     "message": "Alert 1 ignored by user."
+  },
+  {
+    "timestamp": "2025-12-20T13:55:59.206Z",
+    "type": "USER_ACTION",
+    "source": "Auth",
+    "message": "Login initiated via Google OAuth"
+  },
+  {
+    "timestamp": "2025-12-20T22:08:43.033Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Buoy Unit-01 updated."
+  },
+  {
+    "timestamp": "2025-12-20T22:09:09.790Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Buoy Unit-01 updated."
+  },
+  {
+    "timestamp": "2025-12-20T22:11:06.704Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Buoy Unit-01 updated."
+  },
+  {
+    "timestamp": "2025-12-20T22:13:23.933Z",
+    "type": "info",
+    "source": "test",
+    "message": "Verification log authenticated"
+  },
+  {
+    "timestamp": "2025-12-20T22:13:54.825Z",
+    "type": "info",
+    "source": "test",
+    "message": "Verification log retry"
+  },
+  {
+    "timestamp": "2025-12-20T22:15:20.807Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Buoy Unit-01 updated."
+  },
+  {
+    "timestamp": "2025-12-20T22:27:38.998Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Buoy Unit-01 updated."
+  },
+  {
+    "timestamp": "2025-12-20T22:27:55.612Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Buoy Unit-01 updated."
+  },
+  {
+    "timestamp": "2025-12-20T22:50:29.163Z",
+    "type": "USER_ACTION",
+    "source": "AlertsConfig",
+    "message": "Rule Battery Warning updated."
+  },
+  {
+    "timestamp": "2025-12-20T22:54:32.042Z",
+    "type": "USER_ACTION",
+    "source": "AlertsConfig",
+    "message": "Rule Battery Critical Warning updated."
+  },
+  {
+    "timestamp": "2025-12-20T22:56:14.719Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Buoy Unit-03 updated."
+  },
+  {
+    "timestamp": "2025-12-20T23:31:08.100Z",
+    "type": "USER_ACTION",
+    "source": "AlertsTable",
+    "message": "Alert 4fb70122-da28-45b2-8ef4-9f3e06ebad81 ignored by user."
+  },
+  {
+    "timestamp": "2025-12-20T23:33:58.766Z",
+    "type": "USER_ACTION",
+    "source": "AlertsTable",
+    "message": "Alert e7a60178-8c50-4daa-926d-e843707ba0c6 ignored by user."
+  },
+  {
+    "timestamp": "2025-12-20T23:39:54.144Z",
+    "type": "USER_ACTION",
+    "source": "AlertsTable",
+    "message": "Alert 7a11fef9-9fe1-4dc2-b6a1-67964c6ef398 ignored by user."
+  },
+  {
+    "timestamp": "2025-12-20T23:49:11.206Z",
+    "type": "USER_ACTION",
+    "source": "AlertsTable",
+    "message": "Alert 83537f97-0026-48a7-b966-83e6cdba10a0 ignored by user."
+  },
+  {
+    "timestamp": "2025-12-20T23:49:12.539Z",
+    "type": "USER_ACTION",
+    "source": "AlertsTable",
+    "message": "Alert 7b33d1e6-a12d-4fce-bcec-fdd786e5ddc9 ignored by user."
   }
 ]
