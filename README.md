@@ -76,6 +76,20 @@ npm start
 - **GET /**: Test GET endpoint.
 - **POST /**: Test POST endpoint.
 
+### Alert Rules (`/api/v1/alert-rules`)
+- **GET /**: Retrieve all alert rules.
+- **POST /**: Create or update an alert rule.
+    - Create Body: `{ "name": "...", "target": "...", "threshold_value": "...", "threshold_unit": "...", "category": "...", "severity": "..." }`
+    - Update Body: `{ "id": "...", ... }`
+- **DELETE /**: Delete an alert rule.
+    - Body: `{ "id": "..." }`
+
+### Alerts (`/api/v1/alerts`)
+- **GET /**: Retrieve all alerts.
+- **POST /**: Create an alert or update status.
+    - Create Body: `{ "severity": "...", "message": "...", "source": "..." }`
+    - Update Status Body: `{ "id": "...", "status": "ignored|resolved" }`
+
 ### Common Headers
 - `Authorization`: Bearer <API_KEY>
 - `Content-Type`: application/json (for POST/PUT requests)
