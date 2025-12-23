@@ -59,9 +59,7 @@ npm start
 - **POST /**: Create a new log entry.
     - Body: `{ "type": "INFO", "source": "System", "message": "..." }`
 
-### Example (`/api/v1/example`)
-- **GET /**: Get example data.
-- **POST /**: Post example data.
+
 
 ### Users (`/api/v1/users`)
 - **GET /**: Retrieve users.
@@ -72,9 +70,7 @@ npm start
 - **POST /**: Update buoy.
 - **DELETE /**: Delete buoy.
 
-### Test (`/api/v1/test`)
-- **GET /**: Test GET endpoint.
-- **POST /**: Test POST endpoint.
+
 
 ### Alert Rules (`/api/v1/alert-rules`)
 - **GET /**: Retrieve all alert rules.
@@ -89,6 +85,26 @@ npm start
 - **POST /**: Create an alert or update status.
     - Create Body: `{ "severity": "...", "message": "...", "source": "..." }`
     - Update Status Body: `{ "id": "...", "status": "ignored|resolved" }`
+
+### Energy Readings (`/api/v1/energy_readings`)
+- **GET /**: Retrieve all energy readings.
+- **POST /**: Create an energy reading.
+    - Body: `{ "buoy_id": "...", "electromagnetic_power": "...", ... }`
+
+### Wave Data (`/api/v1/wave_data`)
+- **GET /**: Retrieve all wave data.
+- **POST /**: Create wave data.
+    - Body: `{ "buoy_id": "...", "significant_wave_height": "...", "wave_period": "..." }`
+
+### Tides (`/api/v1/tides`)
+- **GET /**: Retrieve all tide data.
+- **POST /**: Create tide data.
+    - Body: `{ "buoy_id": "...", "height": "...", "type": "high|low|normal" }`
+
+### Firmware (`/api/v1/firmware`)
+- **GET /**: Retrieve all firmware records.
+- **POST /**: Create firmware record.
+    - Body: `{ "buoy_id": "...", "url": "...", "version": "...", "sha256": "..." }`
 
 ### Common Headers
 - `Authorization`: Bearer <API_KEY>

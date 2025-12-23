@@ -112,5 +112,83 @@
     "type": "USER_ACTION",
     "source": "AlertsTable",
     "message": "Alert 7b33d1e6-a12d-4fce-bcec-fdd786e5ddc9 ignored by user."
+  },
+  {
+    "timestamp": "2025-12-22T11:37:55.462Z",
+    "type": "USER_ACTION",
+    "source": "AlertsTable",
+    "message": "Alert 0a29af99-1284-4e17-95a6-0b631df9792b ignored by user."
+  },
+  {
+    "timestamp": "2025-12-22T11:38:07.088Z",
+    "type": "USER_ACTION",
+    "source": "Auth",
+    "message": "Login initiated via Google OAuth"
+  },
+  {
+    "timestamp": "2025-12-22T19:30:05.187Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Firmware v1.4.3 uploaded for buoy ef9290c5-af23-47a3-942a-bec29c5eb720."
+  },
+  {
+    "timestamp": "2025-12-22T19:30:34.391Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Firmware v1.0.2 uploaded for buoy ef9290c5-af23-47a3-942a-bec29c5eb720."
+  },
+  {
+    "timestamp": "2025-12-22T19:54:41.866Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Firmware v9.0.0 uploaded for buoy caf3ccfe-bbcd-42b4-8b7b-c25bec9a4855."
+  },
+  {
+    "timestamp": "2025-12-22T19:55:19.653Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Firmware v10.0 uploaded for buoy caf3ccfe-bbcd-42b4-8b7b-c25bec9a4855."
+  },
+  {
+    "timestamp": "2025-12-22T20:21:40.248Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Firmware v1.1.0 uploaded for buoy ef9290c5-af23-47a3-942a-bec29c5eb720."
+  },
+  {
+    "timestamp": "2025-12-22T20:25:52.250Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Firmware v1.1.0 uploaded for buoy ef9290c5-af23-47a3-942a-bec29c5eb720."
+  },
+  {
+    "timestamp": "2025-12-22T20:33:16.656Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Firmware v1.1.0 uploaded for buoy ef9290c5-af23-47a3-942a-bec29c5eb720."
+  },
+  {
+    "timestamp": "2025-12-22T20:37:43.278Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Firmware v1.1.0 uploaded for buoy ef9290c5-af23-47a3-942a-bec29c5eb720."
+  },
+  {
+    "timestamp": "2025-12-22T20:41:13.553Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Firmware v1.2.0 uploaded for buoy ef9290c5-af23-47a3-942a-bec29c5eb720."
+  },
+  {
+    "timestamp": "2025-12-23T01:20:05.996Z",
+    "type": "USER_ACTION",
+    "source": "Auth",
+    "message": "Login initiated via Google OAuth"
+  },
+  {
+    "timestamp": "2025-12-23T01:24:53.138Z",
+    "type": "USER_ACTION",
+    "source": "Auth",
+    "message": "Login initiated via Google OAuth"
   }
 ]

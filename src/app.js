@@ -14,7 +14,10 @@ app.use(cors());
 app.use(morgan('dev'));
 app.use(express.json());
 
+const path = require('path');
+
 // Routes
+app.use('/ota', express.static(path.join(__dirname, 'data/firmware')));
 app.use('/api', authMiddleware, apiRoutes);
 
 // 404 handler
