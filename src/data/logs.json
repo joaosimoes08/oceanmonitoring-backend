@@ -190,5 +190,59 @@
     "type": "USER_ACTION",
     "source": "Auth",
     "message": "Login initiated via Google OAuth"
+  },
+  {
+    "timestamp": "2025-12-25T21:27:14.166Z",
+    "type": "USER_ACTION",
+    "source": "AlertsConfig",
+    "message": "Rule Drift from Reference created."
+  },
+  {
+    "timestamp": "2025-12-25T21:28:03.591Z",
+    "type": "USER_ACTION",
+    "source": "AlertsConfig",
+    "message": "Rule Drift from Reference updated."
+  },
+  {
+    "timestamp": "2025-12-25T21:28:03.721Z",
+    "type": "USER_ACTION",
+    "source": "AlertsConfig",
+    "message": "Rule Drift from Reference updated."
+  },
+  {
+    "timestamp": "2025-12-25T21:32:59.449Z",
+    "type": "USER_ACTION",
+    "source": "AlertsConfig",
+    "message": "Rule Drift from Reference updated."
+  },
+  {
+    "timestamp": "2025-12-25T21:32:59.767Z",
+    "type": "USER_ACTION",
+    "source": "AlertsConfig",
+    "message": "Rule Drift from Reference updated."
+  },
+  {
+    "timestamp": "2025-12-26T14:47:37.700Z",
+    "type": "USER_ACTION",
+    "source": "AlertsTable",
+    "message": "Alert 483025a6-d1c7-4713-b12b-2970fd00848d ignored by user."
+  },
+  {
+    "timestamp": "2025-12-26T14:47:40.885Z",
+    "type": "USER_ACTION",
+    "source": "AlertsTable",
+    "message": "Alert 9ed7d38d-35a8-47f8-bb44-4ea452333659 ignored by user."
+  },
+  {
+    "timestamp": "2025-12-26T14:49:46.896Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Buoy Unit-01 updated."
+  },
+  {
+    "timestamp": "2025-12-26T14:50:27.672Z",
+    "type": "USER_ACTION",
+    "source": "Auth",
+    "message": "Login initiated via Google OAuth"
   }
 ]

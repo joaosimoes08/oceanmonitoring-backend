@@ -10,15 +10,19 @@ const app = express();
 
 // Middleware
 app.use(helmet());
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:3000'
+}));
 app.use(morgan('dev'));
 app.use(express.json());
 
 const path = require('path');
 
+const rateLimiter = require('./middleware/rateLimiter');
+
 // Routes
 app.use('/ota', express.static(path.join(__dirname, 'data/firmware')));
-app.use('/api', authMiddleware, apiRoutes);
+app.use('/api', rateLimiter, authMiddleware, apiRoutes);
 
 // 404 handler
 app.use((req, res, next) => {
