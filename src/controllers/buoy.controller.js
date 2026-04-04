@@ -1,16 +1,9 @@
-const supabase = require('../lib/supabase');
+const db = require('../lib/db');
 
 const getBuoys = async (req, res) => {
     try {
-        const { data, error } = await supabase
-            .from('buoys')
-            .select('*');
-
-        if (error) {
-            throw error;
-        }
-
-        res.json(data);
+        const result = await db.query('SELECT * FROM buoys');
+        res.json(result.rows);
     } catch (error) {
         console.error('Error fetching buoys:', error.message);
         res.status(500).json({
@@ -30,23 +23,16 @@ const createOrUpdateBuoy = async (req, res) => {
         }
 
         try {
-            const { data, error } = await supabase
-                .from('buoys')
-                .update(payload)
-                .eq('id', id)
-                .select();
+            const { text, values } = db.updateQuery('buoys', payload, 'id', id);
+            const result = await db.query(text, values);
 
-            if (error) {
-                throw error;
-            }
-
-            if (!data || data.length === 0) {
+            if (result.rowCount === 0) {
                 return res.status(404).json({ message: 'Buoy not found' });
             }
 
             return res.json({
                 message: 'Buoy updated successfully',
-                data: data[0]
+                data: result.rows[0]
             });
         } catch (error) {
             console.error('Error updating buoy:', error.message);
@@ -59,18 +45,12 @@ const createOrUpdateBuoy = async (req, res) => {
 
     // If no ID, it's a creation
     try {
-        const { data, error } = await supabase
-            .from('buoys')
-            .insert([payload])
-            .select();
-
-        if (error) {
-            throw error;
-        }
+        const { text, values } = db.insertQuery('buoys', payload);
+        const result = await db.query(text, values);
 
         res.json({
             message: 'Buoy created successfully',
-            data: data[0]
+            data: result.rows[0]
         });
     } catch (error) {
         console.error('Error creating buoy:', error.message);
@@ -89,14 +69,7 @@ const deleteBuoy = async (req, res) => {
     }
 
     try {
-        const { error } = await supabase
-            .from('buoys')
-            .delete()
-            .eq('id', id);
-
-        if (error) {
-            throw error;
-        }
+        await db.query('DELETE FROM buoys WHERE id = $1', [id]);
 
         res.json({ message: 'Buoy deleted successfully' });
     } catch (error) {

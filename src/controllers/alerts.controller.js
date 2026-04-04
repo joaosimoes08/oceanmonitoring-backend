@@ -1,15 +1,9 @@
-const supabase = require('../lib/supabase');
+const db = require('../lib/db');
 
 const getAlerts = async (req, res) => {
     try {
-        const { data, error } = await supabase
-            .from('alerts')
-            .select('*')
-            .order('timestamp', { ascending: false });
-
-        if (error) throw error;
-
-        res.json(data);
+        const result = await db.query('SELECT * FROM alerts ORDER BY timestamp DESC');
+        res.json(result.rows);
     } catch (error) {
         console.error('Error fetching alerts:', error.message);
         res.status(500).json({
@@ -44,16 +38,12 @@ const createOrUpdateAlert = async (req, res) => {
         }
 
         try {
-            const { data, error } = await supabase
-                .from('alerts')
-                .insert([payload])
-                .select();
-
-            if (error) throw error;
+            const { text, values } = db.insertQuery('alerts', payload);
+            const result = await db.query(text, values);
 
             res.status(201).json({
                 message: 'Alert created successfully',
-                data: data[0]
+                data: result.rows[0]
             });
         } catch (error) {
             console.error('Error creating alert:', error.message);
@@ -70,21 +60,16 @@ const createOrUpdateAlert = async (req, res) => {
         }
 
         try {
-            const { data, error } = await supabase
-                .from('alerts')
-                .update(payload)
-                .eq('id', id)
-                .select();
+            const { text, values } = db.updateQuery('alerts', payload, 'id', id);
+            const result = await db.query(text, values);
 
-            if (error) throw error;
-
-            if (!data || data.length === 0) {
+            if (result.rowCount === 0) {
                 return res.status(404).json({ message: 'Alert not found' });
             }
 
             res.json({
                 message: 'Alert updated successfully',
-                data: data[0]
+                data: result.rows[0]
             });
         } catch (error) {
             console.error('Error updating alert:', error.message);

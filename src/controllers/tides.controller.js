@@ -1,15 +1,9 @@
-const supabase = require('../lib/supabase');
+const db = require('../lib/db');
 
 const getTides = async (req, res) => {
     try {
-        const { data, error } = await supabase
-            .from('tides')
-            .select('*')
-            .order('timestamp', { ascending: false });
-
-        if (error) throw error;
-
-        res.json(data);
+        const result = await db.query('SELECT * FROM tides ORDER BY timestamp DESC');
+        res.json(result.rows);
     } catch (error) {
         console.error('Error fetching tides:', error.message);
         res.status(500).json({
@@ -31,16 +25,12 @@ const createTide = async (req, res) => {
     }
 
     try {
-        const { data, error } = await supabase
-            .from('tides')
-            .insert([payload])
-            .select();
-
-        if (error) throw error;
+        const { text, values } = db.insertQuery('tides', payload);
+        const result = await db.query(text, values);
 
         res.status(201).json({
             message: 'Tide data created successfully',
-            data: data[0]
+            data: result.rows[0]
         });
     } catch (error) {
         console.error('Error creating tide data:', error.message);

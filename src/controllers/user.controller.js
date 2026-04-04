@@ -1,13 +1,34 @@
-const supabase = require('../lib/supabase');
+const { createClerkClient } = require('@clerk/clerk-sdk-node');
+
+let clerkClient = null;
+if (process.env.CLERK_SECRET_KEY) {
+    clerkClient = createClerkClient({ secretKey: process.env.CLERK_SECRET_KEY });
+}
+
+const mapClerkUser = (u) => {
+    // Preserve as much raw info as possible but prioritize id, email, role explicitly 
+    // to mimic Supabase format
+    return {
+        ...u,
+        id: u.id,
+        email: u.emailAddresses && u.emailAddresses.length > 0 ? u.emailAddresses[0].emailAddress : null,
+        role: u.publicMetadata?.role || 'operator',
+    };
+};
 
 const getUsers = async (req, res) => {
     try {
-        // Note: This requires the SUPABASE_KEY in .env to be the SERVICE ROLE KEY
-        const { data: { users }, error } = await supabase.auth.admin.listUsers();
-
-        if (error) {
-            throw error;
+        if (!clerkClient) {
+            return res.status(500).json({ message: 'Clerk is not configured on the backend' });
         }
+
+        // Fetch users from clerk
+        const response = await clerkClient.users.getUserList();
+        
+        // Since different versions of Clerk SDK return either array directly or a PaginatedResource, 
+        // handle both securely:
+        const userList = Array.isArray(response) ? response : response.data;
+        const users = userList.map(mapClerkUser);
 
         res.json(users);
     } catch (error) {
@@ -27,22 +48,24 @@ const updateUserRole = async (req, res) => {
     }
 
     try {
-        const { data: { user }, error: fetchError } = await supabase.auth.admin.getUserById(userId);
-
-        if (fetchError) throw fetchError;
-
-        if (user.role === newRole) {
-            return res.json({ message: 'User already has this role', user });
+        if (!clerkClient) {
+            return res.status(500).json({ message: 'Clerk is not configured on the backend' });
         }
 
-        const { data: { user: updatedUser }, error: updateError } = await supabase.auth.admin.updateUserById(
-            userId,
-            { role: newRole }
-        );
+        const user = await clerkClient.users.getUser(userId);
 
-        if (updateError) throw updateError;
+        if (user.publicMetadata?.role === newRole) {
+            return res.json({ message: 'User already has this role', user: mapClerkUser(user) });
+        }
 
-        res.json({ message: 'User role updated', user: updatedUser });
+        // Updating user's metadata in Clerk
+        const updatedUserRaw = await clerkClient.users.updateUserMetadata(userId, {
+            publicMetadata: {
+                role: newRole
+            }
+        });
+
+        res.json({ message: 'User role updated', user: mapClerkUser(updatedUserRaw) });
     } catch (error) {
         console.error('Error updating user role:', error.message);
         res.status(500).json({

@@ -1,7 +1,7 @@
 -- WARNING: This schema is for context only and is not meant to be run.
 -- Table order and constraints may not be valid for execution.
 
-CREATE TABLE public.buoys (
+CREATE TABLE buoys (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   name text NOT NULL,
   description text,
@@ -18,7 +18,7 @@ CREATE TABLE public.buoys (
   last_update timestamp with time zone,
   CONSTRAINT buoys_pkey PRIMARY KEY (id)
 );
-CREATE TABLE public.alert_rules (
+CREATE TABLE alert_rules (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   name text NOT NULL,
   target text NOT NULL,
@@ -29,7 +29,7 @@ CREATE TABLE public.alert_rules (
   created_at timestamp with time zone DEFAULT now(),
   CONSTRAINT alert_rules_pkey PRIMARY KEY (id)
 );
-CREATE TABLE public.alerts (
+CREATE TABLE alerts (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   buoy_id uuid,
   severity text NOT NULL CHECK (severity = ANY (ARRAY['info'::text, 'warning'::text, 'critical'::text])),
@@ -41,7 +41,7 @@ CREATE TABLE public.alerts (
   CONSTRAINT alerts_pkey PRIMARY KEY (id),
   CONSTRAINT alerts_buoy_id_fkey FOREIGN KEY (buoy_id) REFERENCES public.buoys(id)
 );
-CREATE TABLE public.energy_readings (
+CREATE TABLE energy_readings (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   buoy_id uuid NOT NULL,
   electromagnetic_power double precision,
@@ -51,7 +51,7 @@ CREATE TABLE public.energy_readings (
   CONSTRAINT energy_readings_pkey PRIMARY KEY (id),
   CONSTRAINT energy_readings_buoy_id_fkey FOREIGN KEY (buoy_id) REFERENCES public.buoys(id)
 );
-CREATE TABLE public.firmware (
+CREATE TABLE firmware (
   id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
   buoy_id uuid,
   url text,
@@ -60,7 +60,7 @@ CREATE TABLE public.firmware (
   CONSTRAINT firmware_pkey PRIMARY KEY (id),
   CONSTRAINT firmware_buoy_id_fkey FOREIGN KEY (buoy_id) REFERENCES public.buoys(id)
 );
-CREATE TABLE public.firmware_release_history (
+CREATE TABLE firmware_release_history (
   id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
   buoy_id uuid,
   version text,
@@ -68,7 +68,7 @@ CREATE TABLE public.firmware_release_history (
   CONSTRAINT firmware_release_history_pkey PRIMARY KEY (id),
   CONSTRAINT firmware_release_history_buoy_id_fkey FOREIGN KEY (buoy_id) REFERENCES public.buoys(id)
 );
-CREATE TABLE public.tides (
+CREATE TABLE tides (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   buoy_id uuid NOT NULL,
   height double precision NOT NULL,
@@ -77,7 +77,7 @@ CREATE TABLE public.tides (
   CONSTRAINT tides_pkey PRIMARY KEY (id),
   CONSTRAINT tides_buoy_id_fkey FOREIGN KEY (buoy_id) REFERENCES public.buoys(id)
 );
-CREATE TABLE public.wave_data (
+CREATE TABLE wave_data (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   buoy_id uuid NOT NULL,
   significant_wave_height double precision,

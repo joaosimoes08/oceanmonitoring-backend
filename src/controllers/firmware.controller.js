@@ -1,4 +1,4 @@
-const supabase = require('../lib/supabase');
+const db = require('../lib/db');
 const fs = require('fs');
 const path = require('path');
 
@@ -6,20 +6,17 @@ const getFirmware = async (req, res) => {
     try {
         const buoyId = req.query.buoy_id || (req.body && req.body.buoy_id);
 
-        let query = supabase
-            .from('firmware')
-            .select('*')
-            .order('id', { ascending: false });
+        let queryStr = 'SELECT * FROM firmware ORDER BY id DESC';
+        let queryParams = [];
 
         if (buoyId) {
-            query = query.eq('buoy_id', buoyId);
+            queryStr = 'SELECT * FROM firmware WHERE buoy_id = $1 ORDER BY id DESC';
+            queryParams = [buoyId];
         }
 
-        const { data, error } = await query;
+        const result = await db.query(queryStr, queryParams);
 
-        if (error) throw error;
-
-        res.json(data);
+        res.json(result.rows);
     } catch (error) {
         console.error('Error fetching firmware:', error.message);
         res.status(500).json({
@@ -64,13 +61,8 @@ const createFirmware = async (req, res) => {
         payload.url = downloadUrl;
 
         // 1. Check if firmware record exists for this buoy
-        // We select ID to check for existence and duplicates
-        const { data: existingRecords, error: fetchError } = await supabase
-            .from('firmware')
-            .select('id')
-            .eq('buoy_id', payload.buoy_id);
-
-        if (fetchError) throw fetchError;
+        const existingResult = await db.query('SELECT id FROM firmware WHERE buoy_id = $1', [payload.buoy_id]);
+        const existingRecords = existingResult.rows;
 
         let firmwareData;
         if (existingRecords && existingRecords.length > 0) {
@@ -81,29 +73,18 @@ const createFirmware = async (req, res) => {
             if (existingRecords.length > 1) {
                 const idsToDelete = existingRecords.slice(1).map(r => r.id);
                 console.warn(`Cleaned up ${idsToDelete.length} duplicate firmware records for buoy ${payload.buoy_id}`);
-                // Use Promise.all if delete doesn't support array directly in this client version, 
-                // but usually .in() works.
-                await supabase.from('firmware').delete().in('id', idsToDelete);
+                await db.query('DELETE FROM firmware WHERE id = ANY($1)', [idsToDelete]);
             }
 
             // Update existing record
-            const { data, error: updateError } = await supabase
-                .from('firmware')
-                .update(payload)
-                .eq('id', idToUpdate)
-                .select();
-
-            if (updateError) throw updateError;
-            firmwareData = data[0];
+            const { text, values } = db.updateQuery('firmware', payload, 'id', idToUpdate);
+            const updateResult = await db.query(text, values);
+            firmwareData = updateResult.rows[0];
         } else {
             // Insert new record
-            const { data, error: insertError } = await supabase
-                .from('firmware')
-                .insert([payload])
-                .select();
-
-            if (insertError) throw insertError;
-            firmwareData = data[0];
+            const { text, values } = db.insertQuery('firmware', payload);
+            const insertResult = await db.query(text, values);
+            firmwareData = insertResult.rows[0];
         }
 
         // 2. Insert into firmware_release_history
@@ -113,11 +94,10 @@ const createFirmware = async (req, res) => {
             date: new Date().toISOString()
         };
 
-        const { error: historyError } = await supabase
-            .from('firmware_release_history')
-            .insert([historyPayload]);
-
-        if (historyError) {
+        try {
+            const { text, values } = db.insertQuery('firmware_release_history', historyPayload);
+            await db.query(text, values);
+        } catch (historyError) {
             console.error('Error inserting into firmware_release_history:', historyError.message);
         }
 

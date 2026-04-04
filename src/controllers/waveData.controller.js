@@ -1,15 +1,9 @@
-const supabase = require('../lib/supabase');
+const db = require('../lib/db');
 
 const getWaveData = async (req, res) => {
     try {
-        const { data, error } = await supabase
-            .from('wave_data')
-            .select('*')
-            .order('measured_at', { ascending: false });
-
-        if (error) throw error;
-
-        res.json(data);
+        const result = await db.query('SELECT * FROM wave_data ORDER BY measured_at DESC');
+        res.json(result.rows);
     } catch (error) {
         console.error('Error fetching wave data:', error.message);
         res.status(500).json({
@@ -27,16 +21,12 @@ const createWaveData = async (req, res) => {
     }
 
     try {
-        const { data, error } = await supabase
-            .from('wave_data')
-            .insert([payload])
-            .select();
-
-        if (error) throw error;
+        const { text, values } = db.insertQuery('wave_data', payload);
+        const result = await db.query(text, values);
 
         res.status(201).json({
             message: 'Wave data created successfully',
-            data: data[0]
+            data: result.rows[0]
         });
     } catch (error) {
         console.error('Error creating wave data:', error.message);

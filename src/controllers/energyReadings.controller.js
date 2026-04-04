@@ -1,15 +1,9 @@
-const supabase = require('../lib/supabase');
+const db = require('../lib/db');
 
 const getEnergyReadings = async (req, res) => {
     try {
-        const { data, error } = await supabase
-            .from('energy_readings')
-            .select('*')
-            .order('recorded_at', { ascending: false });
-
-        if (error) throw error;
-
-        res.json(data);
+        const result = await db.query('SELECT * FROM energy_readings ORDER BY recorded_at DESC');
+        res.json(result.rows);
     } catch (error) {
         console.error('Error fetching energy readings:', error.message);
         res.status(500).json({
@@ -27,16 +21,12 @@ const createEnergyReading = async (req, res) => {
     }
 
     try {
-        const { data, error } = await supabase
-            .from('energy_readings')
-            .insert([payload])
-            .select();
-
-        if (error) throw error;
+        const { text, values } = db.insertQuery('energy_readings', payload);
+        const result = await db.query(text, values);
 
         res.status(201).json({
             message: 'Energy reading created successfully',
-            data: data[0]
+            data: result.rows[0]
         });
     } catch (error) {
         console.error('Error creating energy reading:', error.message);
