@@ -11,7 +11,7 @@ const app = express();
 // Middleware
 app.use(helmet());
 app.use(cors({
-  origin: 'http://localhost:3000'
+  origin: 'http://10.0.0.249:3002'
 }));
 app.use(morgan('dev'));
 app.use(express.json());
