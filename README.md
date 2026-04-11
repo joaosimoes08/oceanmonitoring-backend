@@ -1,111 +1,78 @@
 # Ocean Monitoring Backend
 
-A Node.js/Express backend for the Ocean Monitoring project, featuring Supabase integration and a file-based logging system.
+> High-performance telemetry ingestion and data persistence engine for the Ocean Energy IoT ecosystem. Built as a core component for a university dissertation on hybrid marine energy harvesting.
 
-## Features
+[![Node.js version](https://img.shields.io/badge/Node.js-20.x-green)](https://nodejs.org/)
+[![Express version](https://img.shields.io/badge/Express-5.x-blue)](https://expressjs.org/)
+[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-336791)](https://www.postgresql.org/)
+[![Clerk](https://img.shields.io/badge/Auth-Clerk-6C47FF)](https://clerk.com/)
 
-- **API Architecture**: Built with Express.js and modular routing (v1).
-- **Authentication**: JWT-based API key authentication middleware.
-- **Database**: Integrated with Supabase.
-- **Logging**: JSON file-based logging system with persistent storage.
-- **Security**: Implements Helmet and CORS for security best practices.
+## Why This Exists
 
-## Prerequisites
+The Ocean Monitoring Backend serves as the "brain" for the IoT ecosystem. It is designed to handle high-velocity telemetry from hybrid harvesting buoys—specifically processing complex data from electromagnetic and piezoelectric sources. By centralizing logic around a bare-metal PostgreSQL instance, the system ensures data sovereignty, low latency, and robust persistence for long-term academic analysis.
 
-- Node.js (v14+ recommended)
-- npm
+## Quick Start
 
-## Installation
+### 1. Prerequisites
 
-1. Clone the repository.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+- **Node.js**: v20.x (LTS) or higher
+- **PostgreSQL**: v15 or higher (Local instance)
 
-## Configuration
+### 2. Installation
 
-Create a `.env` file in the root directory with the following variables:
+```bash
+# Clone the repository
+git clone https://github.com/joaosimoes08/oceanmonitoring-backend.git
+cd oceanmonitoring-backend
+
+# Install dependencies
+npm install
+```
+
+### 3. Configuration
+
+Create a `.env` file in the root directory:
 
 ```env
 PORT=3001
-API_KEY=your_api_key_here
-SUPABASE_URL=your_supabase_url
-SUPABASE_KEY=your_supabase_anon_key
+API_KEY=your_secret_api_key_for_iot_devices
+DB_CONNECTION_STRING=postgres://host:port/database
+DB_USER=your_postgres_user
+DB_PASSWORD=your_postgres_password
+CLERK_SECRET_KEY=your_clerk_secret_key
+CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
 ```
 
-## Usage
-
-### Development
-
-Run the server in development mode with hot-reloading:
+### 4. Running the Server
 
 ```bash
+# Development mode (with nodemon)
 npm run dev
-```
 
-### Production
-
-Start the server:
-
-```bash
+# Production mode
 npm start
 ```
 
-## API Endpoints
+The server will be available at `http://localhost:3001`.
 
-### Logs (`/api/v1/logs`)
-- **GET /**: Retrieve all system logs.
-- **POST /**: Create a new log entry.
-    - Body: `{ "type": "INFO", "source": "System", "message": "..." }`
+## 📚 Extended Knowledge Base
 
+For in-depth technical documentation, refer to the `/docs` directory:
 
+1.  **[Architecture Specification](docs/architecture.md)**: Deep dive into the middleware pipeline and system design.
+2.  **[Database Schema Analysis](docs/database-schema.md)**: Relational mapping and time-series optimization strategies.
+3.  **[API Reference (v1)](docs/api-reference-v1.md)**: Full endpoint map and sample payloads for IoT integration.
+4.  **[IoT Processing Logic](docs/iot-processing-logic.md)**: How harvester data is summed, validated, and persisted.
+5.  **[Security & Compliance](docs/security-and-compliance.md)**: Dual-auth strategy using Clerk (users) and API Keys (devices).
 
-### Users (`/api/v1/users`)
-- **GET /**: Retrieve users.
-- **POST /**: Update user role.
+## Key Features
 
-### Buoys (`/api/v1/buoys`)
-- **GET /**: Retrieve buoys.
-- **POST /**: Update buoy.
-- **DELETE /**: Delete buoy.
+- **Multi-Harvester Ingestion**: Specialized logic to aggregate electromagnetic and piezoelectric power readings from multiple sensors.
+- **Auto-Initializing Schema**: The backend automatically verifies and applies the PostgreSQL schema on startup.
+- **Hybrid Authentication**: Secure User management via Clerk combined with lightweight API Key authentication for low-power IoT hardware.
+- **Granular Telemetry**: Dedicated tracks for energy, wave dynamics, tide levels, and buoy drift/status.
+- **Firmware Tracking**: Comprehensive OTA (Over-The-Air) update management for physical buoy hardware.
 
+## License
 
-
-### Alert Rules (`/api/v1/alert-rules`)
-- **GET /**: Retrieve all alert rules.
-- **POST /**: Create or update an alert rule.
-    - Create Body: `{ "name": "...", "target": "...", "threshold_value": "...", "threshold_unit": "...", "category": "...", "severity": "..." }`
-    - Update Body: `{ "id": "...", ... }`
-- **DELETE /**: Delete an alert rule.
-    - Body: `{ "id": "..." }`
-
-### Alerts (`/api/v1/alerts`)
-- **GET /**: Retrieve all alerts.
-- **POST /**: Create an alert or update status.
-    - Create Body: `{ "severity": "...", "message": "...", "source": "..." }`
-    - Update Status Body: `{ "id": "...", "status": "ignored|resolved" }`
-
-### Energy Readings (`/api/v1/energy_readings`)
-- **GET /**: Retrieve all energy readings.
-- **POST /**: Create an energy reading.
-    - Body: `{ "buoy_id": "...", "electromagnetic_power": "...", ... }`
-
-### Wave Data (`/api/v1/wave_data`)
-- **GET /**: Retrieve all wave data.
-- **POST /**: Create wave data.
-    - Body: `{ "buoy_id": "...", "significant_wave_height": "...", "wave_period": "..." }`
-
-### Tides (`/api/v1/tides`)
-- **GET /**: Retrieve all tide data.
-- **POST /**: Create tide data.
-    - Body: `{ "buoy_id": "...", "height": "...", "type": "high|low|normal" }`
-
-### Firmware (`/api/v1/firmware`)
-- **GET /**: Retrieve all firmware records.
-- **POST /**: Create firmware record.
-    - Body: `{ "buoy_id": "...", "url": "...", "version": "...", "sha256": "..." }`
-
-### Common Headers
-- `Authorization`: Bearer <API_KEY>
-- `Content-Type`: application/json (for POST/PUT requests)
+MIT © [Joao Simoes](https://github.com/joaosimoes08)

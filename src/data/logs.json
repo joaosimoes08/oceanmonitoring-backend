@@ -262,5 +262,11 @@
     "type": "USER_ACTION",
     "source": "Auth",
     "message": "Login initiated via Google OAuth"
+  },
+  {
+    "timestamp": "2026-04-11T10:27:00.743Z",
+    "type": "USER_ACTION",
+    "source": "BuoyManagement",
+    "message": "Buoy unit-01 created successfully."
   }
 ]
